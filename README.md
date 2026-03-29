@@ -8,13 +8,13 @@ Sistema web de gerenciamento de uma papelaria. Permite cadastrar usuários, faze
 
 ## Tecnologias
 
-| Camada      | Tecnologia                          |
-|-------------|-------------------------------------|
-| Front-end   | HTML, CSS, JavaScript (Vanilla)     |
-| Back-end    | Node.js, Express                    |
-| Banco       | PostgreSQL                          |
-| ORM         | Sequelize                           |
-| Autenticação| JWT (jsonwebtoken) + bcryptjs        |
+| Camada       | Tecnologia                       |
+|--------------|----------------------------------|
+| Front-end    | HTML, CSS, JavaScript (Vanilla)  |
+| Back-end     | Node.js, Express                 |
+| Banco        | PostgreSQL                       |
+| ORM          | Sequelize                        |
+| Autenticação | JWT (jsonwebtoken) + bcryptjs    |
 
 ---
 
@@ -57,6 +57,7 @@ PapelariadoPapiro/
 │   ├── vendas.html
 │   └── minha-conta.html
 │
+├── LOG.md
 └── README.md
 ```
 
@@ -68,7 +69,7 @@ PapelariadoPapiro/
 
 - Node.js instalado
 - PostgreSQL instalado e rodando
-- Banco de dados criado com o nome `papelaria_papiro`
+- Banco de dados criado:
 
 ```sql
 CREATE DATABASE papelaria_papiro;
@@ -84,9 +85,9 @@ npm run dev
 
 O servidor sobe em `http://localhost:3001`.
 
-O Sequelize cria as tabelas automaticamente na primeira execução (`sequelize.sync()`).
+O Sequelize cria as tabelas automaticamente na primeira execução via `sequelize.sync()`.
 
-### Variáveis de ambiente (`backend/.env`)
+### Variáveis de ambiente — `backend/.env`
 
 ```
 PORT=3001
@@ -99,7 +100,7 @@ JWT_SECRET=papelaria_papiro_secret_key
 
 ### Frontend
 
-Abra os arquivos HTML diretamente no navegador ou use uma extensão como **Live Server** no VS Code.
+Abra os arquivos HTML com a extensão **Live Server** no VS Code.
 
 ---
 
@@ -109,10 +110,11 @@ Base URL: `http://localhost:3001/api`
 
 ### Autenticação — `/api/auth`
 
-| Método | Rota              | Descrição                        | Auth |
-|--------|-------------------|----------------------------------|------|
-| POST   | `/auth/cadastro`  | Cria um novo usuário             | Não  |
-| POST   | `/auth/login`     | Autentica e retorna token JWT    | Não  |
+| Método | Rota             | Descrição                     | Auth |
+|--------|------------------|-------------------------------|------|
+| POST   | `/auth/cadastro` | Cria um novo usuário          | Não  |
+| POST   | `/auth/login`    | Autentica e retorna token JWT | Não  |
+| GET    | `/auth/usuarios` | Lista todos os usuários       | Sim  |
 
 **POST /auth/cadastro** — body:
 ```json
@@ -123,6 +125,7 @@ Base URL: `http://localhost:3001/api`
 ```json
 { "email": "jen@email.com", "senha": "123456" }
 ```
+
 Retorna:
 ```json
 { "token": "...", "nome": "Jennifer" }
@@ -132,13 +135,13 @@ Retorna:
 
 ### Produtos — `/api/produtos`
 
-| Método | Rota              | Descrição                  | Auth |
-|--------|-------------------|----------------------------|------|
-| GET    | `/produtos`       | Lista todos os produtos    | Não  |
-| GET    | `/produtos/:id`   | Busca um produto pelo id   | Não  |
-| POST   | `/produtos`       | Cadastra um produto        | Não  |
-| PUT    | `/produtos/:id`   | Atualiza um produto        | Não  |
-| DELETE | `/produtos/:id`   | Remove um produto          | Não  |
+| Método | Rota            | Descrição               | Auth |
+|--------|-----------------|-------------------------|------|
+| GET    | `/produtos`     | Lista todos os produtos | Não  |
+| GET    | `/produtos/:id` | Busca produto pelo id   | Não  |
+| POST   | `/produtos`     | Cadastra um produto     | Não  |
+| PUT    | `/produtos/:id` | Atualiza um produto     | Não  |
+| DELETE | `/produtos/:id` | Remove um produto       | Não  |
 
 **POST / PUT** — body:
 ```json
@@ -149,25 +152,25 @@ Retorna:
 
 ### Vendas — `/api/vendas`
 
-| Método | Rota              | Descrição                                      | Auth |
-|--------|-------------------|------------------------------------------------|------|
-| GET    | `/vendas`         | Lista todas as vendas (com dados do produto)   | Não  |
-| GET    | `/vendas/minhas`  | Lista vendas do usuário logado                 | Sim  |
-| POST   | `/vendas`         | Registra uma venda e desconta o estoque        | Sim  |
-| DELETE | `/vendas/:id`     | Cancela uma venda e devolve o estoque          | Sim  |
+| Método | Rota            | Descrição                                    | Auth |
+|--------|-----------------|----------------------------------------------|------|
+| GET    | `/vendas`       | Lista todas as vendas (com dados do produto) | Não  |
+| GET    | `/vendas/minhas`| Lista vendas do usuário logado               | Sim  |
+| POST   | `/vendas`       | Registra uma venda e desconta o estoque      | Sim  |
+| DELETE | `/vendas/:id`   | Cancela uma venda e devolve o estoque        | Sim  |
 
 **POST /vendas** — body:
 ```json
 { "produtoId": 1, "quantidade": 2, "cliente": "Maria" }
 ```
 
-> Rotas marcadas com **Sim** exigem o header: `Authorization: Bearer <token>`
+> Rotas com **Sim** exigem o header: `Authorization: Bearer <token>`
 
 ---
 
 ## Conexão com o banco de dados
 
-A conexão é feita em `backend/src/config/database.js` usando o Sequelize com o dialect `postgres`. As credenciais são lidas do arquivo `.env`.
+A conexão é feita em `backend/src/config/database.js` usando Sequelize com dialect `postgres`. As credenciais são lidas do `.env`:
 
 ```js
 const sequelize = new Sequelize(DB_NAME, DB_USER, DB_PASS, {
@@ -181,37 +184,37 @@ O `index.js` chama `sequelize.sync()` na inicialização, criando as tabelas aut
 ### Tabelas geradas
 
 **Usuarios**
-| Campo     | Tipo    | Descrição                        |
-|-----------|---------|----------------------------------|
-| id        | INTEGER | Chave primária (auto increment)  |
-| nome      | STRING  | Nome completo                    |
-| email     | STRING  | Email único                      |
-| senha     | STRING  | Senha criptografada com bcrypt   |
+| Campo | Tipo    | Descrição                       |
+|-------|---------|---------------------------------|
+| id    | INTEGER | Chave primária (auto increment) |
+| nome  | STRING  | Nome completo                   |
+| email | STRING  | Email único                     |
+| senha | STRING  | Senha criptografada com bcrypt  |
 
 **Produtos**
-| Campo     | Tipo    | Descrição                        |
-|-----------|---------|----------------------------------|
-| id        | INTEGER | Chave primária (auto increment)  |
-| nome      | STRING  | Nome do produto                  |
-| categoria | STRING  | Categoria (ex: caneta, caderno)  |
-| preco     | FLOAT   | Preço unitário                   |
-| estoque   | INTEGER | Quantidade disponível            |
+| Campo     | Tipo    | Descrição                       |
+|-----------|---------|---------------------------------|
+| id        | INTEGER | Chave primária (auto increment) |
+| nome      | STRING  | Nome do produto                 |
+| categoria | STRING  | Categoria (ex: caneta, caderno) |
+| preco     | FLOAT   | Preço unitário                  |
+| estoque   | INTEGER | Quantidade disponível           |
 
 **Vendas**
-| Campo      | Tipo    | Descrição                              |
-|------------|---------|----------------------------------------|
-| id         | INTEGER | Chave primária (auto increment)        |
-| cliente    | STRING  | Nome do cliente                        |
-| produtoId  | INTEGER | Chave estrangeira → Produtos           |
-| usuarioId  | INTEGER | Chave estrangeira → Usuarios           |
-| quantidade | INTEGER | Quantidade vendida                     |
-| total      | FLOAT   | Valor total (preço × quantidade)       |
+| Campo      | Tipo    | Descrição                        |
+|------------|---------|----------------------------------|
+| id         | INTEGER | Chave primária (auto increment)  |
+| cliente    | STRING  | Nome do cliente                  |
+| produtoId  | INTEGER | Chave estrangeira → Produtos     |
+| usuarioId  | INTEGER | Chave estrangeira → Usuarios     |
+| quantidade | INTEGER | Quantidade vendida               |
+| total      | FLOAT   | Valor total (preço × quantidade) |
 
 ---
 
 ## Como o front-end se conecta à API
 
-Todos os arquivos JS do frontend compartilham a variável `API` definida em `js/app.js`:
+Todos os arquivos JS compartilham a variável `API` definida em `js/app.js`:
 
 ```js
 const API = 'http://localhost:3001/api';
@@ -225,12 +228,12 @@ function authHeader() {
 }
 ```
 
-| Página            | Script JS       | Rotas consumidas                          |
-|-------------------|-----------------|-------------------------------------------|
-| index.html        | auth.js         | POST /auth/login, POST /auth/cadastro     |
-| produtos.html     | produto.js      | GET/POST/PUT/DELETE /produtos             |
-| vendas.html       | vendas.js       | GET/POST/DELETE /vendas + GET /produtos   |
-| minha-conta.html  | usuario.js      | GET /vendas/minhas                        |
+| Página           | Script JS  | Rotas consumidas                        |
+|------------------|------------|-----------------------------------------|
+| index.html       | auth.js    | POST /auth/login, POST /auth/cadastro   |
+| produtos.html    | produto.js | GET/POST/PUT/DELETE /produtos           |
+| vendas.html      | vendas.js  | GET/POST/DELETE /vendas + GET /produtos |
+| minha-conta.html | usuario.js | GET /vendas/minhas                      |
 
 ---
 
