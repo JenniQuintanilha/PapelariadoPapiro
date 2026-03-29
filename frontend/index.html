@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Papelaria Papiro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icon/icons8-crie-um-novo-cute-color-32.png" />
+</head>
+<body>
+
+<div id="msg"></div>
+
+<nav>
+  <span><img src="icon/icons8-crie-um-novo-cute-color-32.png" style="vertical-align:middle;margin-right:8px">Papelaria Papiro</span>
+  <div id="nav-links">
+    <button onclick="mostrarAba('login')">Login</button>
+    <button onclick="mostrarAba('cadastro')">Cadastrar</button>
+  </div>
+</nav>
+
+<!-- ── LOGIN ── -->
+<div id="page-login" class="page active">
+  <div class="card">
+    <h2>Login</h2>
+    <form id="form-login">
+      <input id="login-email" type="email" placeholder="Email" required />
+      <input id="login-senha" type="password" placeholder="Senha" required />
+      <button type="submit">Entrar</button>
+    </form>
+    <p style="margin-top:12px">Não tem conta? <a href="#" onclick="mostrarAba('cadastro')">Cadastre-se</a></p>
+  </div>
+</div>
+
+<!-- ── CADASTRO ── -->
+<div id="page-cadastro-user" class="page">
+  <div class="card">
+    <h2>Criar Conta</h2>
+    <form id="form-cadastro-user">
+      <input id="cu-nome"  placeholder="Nome completo" required />
+      <input id="cu-email" type="email" placeholder="Email" required />
+      <input id="cu-senha" type="password" placeholder="Senha" required />
+      <button type="submit">Cadastrar</button>
+    </form>
+    <p style="margin-top:12px">Já tem conta? <a href="#" onclick="mostrarAba('login')">Entrar</a></p>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/auth.js"></script>
+<script>
+  function mostrarAba(aba) {
+    document.getElementById('page-login').classList.remove('active');
+    document.getElementById('page-cadastro-user').classList.remove('active');
+    document.getElementById(aba === 'login' ? 'page-login' : 'page-cadastro-user').classList.add('active');
+  }
+
+  if (token) window.location.href = 'produtos.html';
+</script>
+<footer>&copy; JenniferQuintanilha | 2026</footer>
+</body>
+</html>

@@ -1,0 +1,51 @@
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', Arial, sans-serif; }
+body { background: #e8f7f5; min-height: 100vh; display: flex; flex-direction: column; }
+main, .page { flex: 1; }
+
+/* ── NAV ── */
+nav { background: #05668D; color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
+nav span { font-size: 1.2rem; font-weight: bold; }
+nav div { display: flex; gap: 10px; }
+nav button { background: #00A896; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; }
+nav button:hover { background: #02C39A; }
+#btn-logout { background: #00A896; }
+#btn-logout:hover { background: #02C39A; }
+
+/* ── PÁGINAS ── */
+.page { display: none; max-width: 900px; margin: 30px auto; padding: 0 16px; }
+.page.active { display: block; }
+
+/* ── CARDS ── */
+.card { background: #fff; border-radius: 10px; padding: 24px; box-shadow: 0 2px 8px rgba(5,102,141,.15); margin-bottom: 20px; }
+.card h2 { margin-bottom: 16px; color: #05668D; }
+
+/* ── FORMULÁRIOS ── */
+form { display: flex; flex-direction: column; gap: 10px; }
+input, select { padding: 10px; border: 1px solid #00A896; border-radius: 6px; font-size: 1rem; }
+input:focus, select:focus { outline: none; border-color: #05668D; box-shadow: 0 0 0 2px rgba(5,102,141,.2); }
+button[type=submit] { background: #00A896; color: #fff; border: none; padding: 10px; border-radius: 6px; font-size: 1rem; cursor: pointer; }
+button[type=submit]:hover { background: #02C39A; }
+
+/* ── TABELA ── */
+table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #eee; }
+th { background: #05668D; color: #fff; }
+tr:hover { background: #e8f7f5; }
+.btn-del { background: #028090; color: #fff; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; }
+.btn-del:hover { background: #05668D; }
+.btn-edit { background: #00A896; color: #fff; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; margin-right: 4px; }
+.btn-edit:hover { background: #02C39A; }
+
+/* ── MENSAGEM ── */
+#msg { position: fixed; top: 20px; right: 20px; padding: 12px 20px; border-radius: 8px; color: #fff; font-weight: bold; display: none; z-index: 999; }
+#msg.ok  { background: #02C39A; }
+#msg.err { background: #028090; }
+
+/* ── MINHA CONTA ── */
+.perfil-card { display: flex; align-items: center; gap: 20px; }
+.perfil-avatar { width: 64px; height: 64px; border-radius: 50%; background: #05668D; color: #fff; font-size: 1.8rem; font-weight: bold; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.resumo-compras { display: flex; gap: 30px; margin-top: 16px; padding-top: 16px; border-top: 1px solid #eee; color: #05668D; font-size: 0.95rem; }
+.resumo-compras strong { color: #02C39A; }
+
+/* ── RODAPÉ ── */
+footer { background: #05668D; color: #fff; text-align: center; padding: 14px; font-size: 0.9rem; margin-top: 40px; }

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Papelaria Papiro — Produtos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icon/icons8-crie-um-novo-cute-color-32.png" />
+</head>
+<body>
+
+<div id="msg"></div>
+
+<nav>
+  <span><img src="icon/icons8-crie-um-novo-cute-color-32.png" style="vertical-align:middle;margin-right:8px">Papelaria Papiro</span>
+  <div id="nav-links"></div>
+</nav>
+
+<div class="page active">
+  <div class="card">
+    <h2>Cadastrar Produto</h2>
+    <form id="form-produto">
+      <input id="hidden-produto-id" type="hidden" />
+      <input id="p-nome"      placeholder="Nome do produto" required />
+      <input id="p-categoria" placeholder="Categoria (ex: caneta, caderno)" required />
+      <input id="p-preco"     type="number" step="0.01" placeholder="Preço (R$)" required />
+      <input id="p-estoque"   type="number" placeholder="Quantidade em estoque" required />
+      <button type="submit" id="btn-salvar-produto">Cadastrar Produto</button>
+    </form>
+  </div>
+  <div class="card">
+    <h2>Produtos Cadastrados</h2>
+    <table>
+      <thead><tr><th>Nome</th><th>Categoria</th><th>Preço</th><th>Estoque</th><th>Ações</th></tr></thead>
+      <tbody id="tabela-produtos"></tbody>
+    </table>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/produto.js"></script>
+<script>
+  protegerPagina();
+  atualizarNav();
+  carregarProdutos();
+</script>
+<footer>&copy; JenniferQuintanilha | 2026</footer>
+</body>
+</html>
